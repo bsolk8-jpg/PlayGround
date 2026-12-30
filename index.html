@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131e">
+  <title>Riftbound — Arena Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Riftbound arena battle">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">R</span><span>RIFTBOUND <small>ARENA PROTOCOL</small></span></div>
+      <div class="match-status"><span class="connection"><i></i> SYNC 24ms</span><button class="icon-button" id="pauseBtn" aria-label="Pause match">Ⅱ</button></div>
+    </header>
+
+    <section class="battlefield" id="battlefield" aria-label="Battle arena">
+      <div class="arena-grid"></div><div class="sun-glow"></div>
+      <div class="hud-top">
+        <div class="fighter-hud player-hud">
+          <div class="portrait portrait-player"><span>✦</span></div>
+          <div class="health-info"><div class="fighter-name">KAEL <b>★</b></div><div class="hp-track"><i id="playerHp"></i></div><div class="hp-caption"><span id="playerHpText">100%</span><span class="element ember">EMBER</span></div></div>
+        </div>
+        <div class="timer"><span>TIME</span><strong id="timer">180</strong></div>
+        <div class="fighter-hud enemy-hud">
+          <div class="health-info"><div class="fighter-name">VEX <b>◆</b></div><div class="hp-track enemy-track"><i id="enemyHp"></i></div><div class="hp-caption"><span class="element tide">TIDE</span><span id="enemyHpText">100%</span></div></div>
+          <div class="portrait portrait-enemy"><span>✧</span></div>
+        </div>
+      </div>
+
+      <div class="battle-callout"><span class="callout-line"></span><span id="battleCallout">ENGAGE</span><span class="callout-line"></span></div>
+      <div class="range-chip" id="rangeChip"><span class="range-dot"></span> MID RANGE <b>08.4m</b></div>
+      <div class="danger-alert" id="dangerAlert">!</div>
+      <div class="arena-art" id="arenaArt">
+        <div class="speed-lines"></div><div class="ground-shadow player-shadow"></div><div class="ground-shadow enemy-shadow"></div>
+        <div class="fighter fighter-player" id="playerFighter"><div class="aura aura-blue"></div><div class="fighter-svg"><svg viewBox="0 0 160 270" role="img" aria-label="Kael, ember duelist"><defs><linearGradient id="coat" x2="0" y2="1"><stop stop-color="#ffb36b"/><stop offset="1" stop-color="#c54636"/></linearGradient><linearGradient id="hair" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset="1" stop-color="#fb7c3e"/></linearGradient></defs><ellipse cx="81" cy="257" rx="41" ry="8" fill="#15202f" opacity=".8"/><path d="M52 119 27 174l16 35 33-27 21 27 37-30-28-65z" fill="url(#coat)" stroke="#351e30" stroke-width="5"/><path d="m63 165-9 72 26 5 9-65 19 63 26-10-19-74z" fill="#263858" stroke="#182338" stroke-width="5"/><path d="m45 175-20 27 8 10 29-19m58-10 21 19 12-10-17-31" fill="#ffc57f" stroke="#572d36" stroke-width="5" stroke-linecap="round"/><path d="M48 53 53 24l23 13 13-27 11 22 24-13-5 38z" fill="url(#hair)" stroke="#452436" stroke-width="5"/><path d="M52 55q0-24 28-25 30 0 32 27l-6 28q-8 22-27 22T55 84z" fill="#f2bd91" stroke="#452436" stroke-width="5"/><path d="m63 62 12 4m15-3 13-4" stroke="#382638" stroke-width="4" stroke-linecap="round"/><path d="m78 77 13 1" stroke="#c55b56" stroke-width="3"/><path d="m47 108 34 21 36-25-3 25-35 22-39-21z" fill="#ffe5a7" stroke="#452436" stroke-width="5"/></svg></div><div class="nameplate">KAEL <span>01</span></div></div>
+        <div class="fighter fighter-enemy" id="enemyFighter"><div class="aura aura-red"></div><div class="fighter-svg"><svg viewBox="0 0 160 270" role="img" aria-label="Vex, tide warden"><defs><linearGradient id="armor" x2="0" y2="1"><stop stop-color="#77dcea"/><stop offset="1" stop-color="#275c91"/></linearGradient><linearGradient id="vexhair" x2="1" y2="1"><stop stop-color="#eafcff"/><stop offset="1" stop-color="#68bde9"/></linearGradient></defs><ellipse cx="81" cy="257" rx="41" ry="8" fill="#15202f" opacity=".8"/><path d="M48 115 24 174l22 33 32-27 20 29 40-30-26-65z" fill="url(#armor)" stroke="#1c2a48" stroke-width="5"/><path d="m56 165-7 74 28 5 9-67 17 64 28-11-18-74z" fill="#27395a" stroke="#182338" stroke-width="5"/><path d="m43 173-20 30 10 9 29-20m60-11 20 19 12-11-18-30" fill="#b3edf4" stroke="#29304e" stroke-width="5" stroke-linecap="round"/><path d="M48 55 38 31l27 9L75 14l16 19 20-20 2 28 20-10-8 34z" fill="url(#vexhair)" stroke="#26304d" stroke-width="5"/><path d="M52 56q0-24 28-26 30 0 32 28l-6 26q-8 22-27 22T55 84z" fill="#ecc3ad" stroke="#26304d" stroke-width="5"/><path d="m63 62 12 4m15-3 13-4" stroke="#25314b" stroke-width="4" stroke-linecap="round"/><path d="m78 77 13 1" stroke="#bf6570" stroke-width="3"/><path d="m45 108 36 21 37-25-3 25-35 22-40-21z" fill="#d5faff" stroke="#26304d" stroke-width="5"/></svg></div><div class="nameplate">VEX <span>07</span></div></div>
+        <div class="impact-flash" id="impactFlash"></div>
+      </div>
+      <div class="battle-feed" id="battleFeed" aria-live="polite">A rift opens. Your move.</div>
+      <div class="battle-actions"><button class="action-pill" id="dashBtn"><span>↗</span> DASH</button><button class="action-pill vanish-pill" id="vanishBtn"><span>✦</span> VANISH <b id="vanishPct">100</b></button></div>
+      <div class="team-strip"><span class="strip-label">SQUAD</span><button class="ally active" data-ally="0"><span class="ally-avatar">K</span><span class="ally-meta">KAEL<small>FIELD</small></span><i class="sub-count">—</i></button><button class="ally" data-ally="1"><span class="ally-avatar cyan">M</span><span class="ally-meta">MIRA<small>READY</small></span><i class="sub-count">0</i></button><button class="ally" data-ally="2"><span class="ally-avatar violet">O</span><span class="ally-meta">ORIN<small>READY</small></span><i class="sub-count">0</i></button></div>
+    </section>
+
+    <section class="combat-panel">
+      <div class="resource-row"><div class="ki-label"><span>✦</span> KI <b id="kiValue">72</b><small>/ 100</small></div><div class="ki-track"><i id="kiFill"></i></div><button id="chargeBtn" class="charge-btn" aria-label="Hold to charge ki">HOLD <span>＋</span></button></div>
+      <div class="combat-tools"><div class="vanish-track"><span>VANISH</span><i><b id="vanishFill"></b></i></div><button class="ability-btn" id="abilityBtn"><span class="ability-icon">✧</span><span>RESONANCE<small id="abilityLabel">READY</small></span></button><button class="rush-btn" id="rushBtn"><span>✦</span><span>RIFT BURST</span><b id="orbCount">0/3</b></button></div>
+      <div class="hand-header"><span>ARTS DECK <small>• CHOOSE YOUR ACTION</small></span><span id="drawStatus">DRAW READY</span></div>
+      <div class="card-hand" id="cardHand"></div>
+      <div class="footer-note"><span>REAL-TIME COMBAT</span><span><i class="footer-dot"></i> ARENA LINK ACTIVE</span></div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <div class="modal hidden" id="modal"><div class="modal-card"><span class="modal-kicker">ARENA PROTOCOL</span><h2 id="modalTitle">PAUSED</h2><p id="modalText">Take a breath, fighter.</p><button id="modalAction">RESUME MATCH</button><button class="text-action" id="restartBtn">RESTART BATTLE</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
